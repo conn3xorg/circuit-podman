@@ -6,6 +6,8 @@ A Conn3x circuit that installs Podman from your distribution's own repositories 
 
 You describe each container in your configuration, with an image pinned to a tag or digest. A change shows up in `conn3x plan` as a diff of its unit file, and the apply restarts only the container that changed. Secrets go in a separate ephemeral input, which Conn3x writes to the host without putting it in state or the plan.
 
+**New to Conn3x?** [Conn3x](https://conn3x.org) is an IaCC tool: infrastructure as code and configuration management in one binary, one plan and one state. You describe your servers and what runs on them in HCL, `conn3x plan` previews every change, and `conn3x apply` applies it. A circuit is a reusable Conn3x module for one concern; this circuit's concern is Podman.
+
 ## Usage
 
 ```hcl
@@ -15,7 +17,7 @@ variable "grafana_password" {
 }
 
 module "podman" {
-  source = "github.com/conn3xorg/circuit-podman?ref=v0.2.2"
+  source = "github.com/conn3xorg/circuit-podman?ref=v0.2.4"
 
   hosts                = { apps = "192.168.1.30" }
   ssh_private_key_file = "~/.ssh/id_ed25519"
@@ -27,7 +29,7 @@ module "podman" {
       auto_update = true
     }
     grafana = {
-      image       = "docker.io/grafana/grafana:12.2.1"
+      image       = "docker.io/grafana/grafana:13.3.2"
       ports       = ["3000:3000"]
       volumes     = ["grafana:/var/lib/grafana"]
       environment = { GF_USERS_ALLOW_SIGN_UP = "false" }
